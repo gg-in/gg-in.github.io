@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gg-in</title>
+<meta name="theme-color" content="#0b1120">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Pw83WvrAyJkXQVmMn45jYzFVAWdjmqV1s785sCePBZA='; style-src 'sha256-ddTN0SUrR0CONNJZNox+cRqDaN60d13EKgKi/g6VXxU='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMzFjMzEiIHN0cm9rZT0iIzI2MzU1NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTMyIDExTDE1IDE5djEzYzAgMTEgNy4zIDIxLjIgMTcgMjQgOS43LTIuOCAxNy0xMyAxNy0yNFYxOUwzMiAxMXoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTI0IDMybDYgNiAxMS0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjJjNTVlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
+<style>
+:root {
+  --bg: #0b1120; --surface: #131c31; --hover: #1a2642; --border: #263554;
+  --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+  --ok: #22c55e; --danger: #ef4444;
+}
+* { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; padding: 1.25rem; background: var(--bg); color: var(--text); display: flex; justify-content: center; }
+.wrap { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 1rem; }
+header { display: flex; justify-content: space-between; align-items: center; }
+.title { font-size: 1.2rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+input[type="search"], input[type="text"], input[type="number"] {
+  width: 100%; padding: 0.85rem 1rem; font-size: 1rem; border-radius: 10px;
+  border: 2px solid var(--border); background: var(--surface); color: var(--text); outline: none;
+}
+input:focus { border-color: var(--accent); }
+input.spaced { margin-top: 0.5rem; }
+
+#mainView { display: grid; gap: 1rem; }
+#mainView.hidden { display: none; }
+
+.panel { display: none; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.panel.open { display: grid; gap: 0.9rem; }
+.panel-title { font-size: 0.95rem; font-weight: 700; color: var(--accent); margin: 0; }
+.lbl { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.35rem; }
+.hint { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.row-add { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+
+.btn {
+  display: block; padding: 0.68rem 0.9rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
+  text-align: center; text-decoration: none; font-size: 0.92rem;
+}
+.btn:hover { background: var(--hover); border-color: var(--accent); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-pri { background: #0284c7; border-color: #0284c7; color: #fff; }
+.btn-pri:hover { background: #0369a1; }
+.btn-subtle { background: var(--bg); color: var(--muted); }
+.btn-subtle:hover { color: var(--text); border-color: var(--muted); }
+.btn-danger-on { background: rgba(239, 68, 68, 0.18); border-color: var(--danger); color: #fca5a1; }
+.btn-full { width: 100%; }
+
+.pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pill {
+  padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  border: 1px solid rgba(239, 68, 68, 0.25); background: rgba(239, 68, 68, 0.06); color: #d89b9b;
+}
+.pill.fixed, .pill.on { border-color: rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.12); color: #86efac; font-weight: 700; }
+.pill.fixed { cursor: default; }
+
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+li { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+li:hover { border-color: var(--accent); }
+li a { flex: 1; padding: 0.85rem 1rem; text-decoration: none; color: var(--text); min-width: 0; }
+.s-name { font-weight: 600; font-size: 1rem; }
+.u-line { font-size: 0.85rem; margin-top: 0.2rem; overflow-wrap: anywhere; }
+.c-root { color: var(--ok); font-weight: 700; }
+.c-dim { color: var(--muted); }
+.tools { display: flex; align-items: center; gap: 0.45rem; padding-right: 0.75rem; }
+.code-tag { font-weight: 700; font-size: 0.88rem; padding: 0.22rem 0.52rem; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); color: var(--accent); }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
+  background: var(--bg); border: 1px solid var(--border); color: var(--muted); border-radius: 9px; cursor: pointer;
+}
+.icon-btn:hover { color: var(--text); border-color: var(--accent); }
+.icon-btn.del { color: #fca5a1; border-color: rgba(239, 68, 68, 0.45); font-size: 1.15rem; font-weight: 700; }
+
+.msg { padding: 0.75rem; border-radius: 10px; font-size: 0.85rem; background: var(--surface); border: 1px solid var(--border); overflow-wrap: anywhere; }
+.msg.hide { display: none; }
+.msg.err { border-color: var(--danger); color: #fca5a1; }
+.msg.ok { border-color: var(--ok); }
+.msg .u-line { color: var(--text); }
+.msg .btn { margin-top: 0.6rem; }
+
+.chip-list { display: grid; gap: 0.35rem; margin-top: 0.5rem; }
+.chip-item { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.65rem; background: var(--bg); border-radius: 8px; font-size: 0.8rem; overflow-wrap: anywhere; }
+.chip-rm { background: transparent; border: none; color: #fca5a1; font-size: 1.1rem; cursor: pointer; padding: 0 0.3rem; }
+
+.rst-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.65rem 0.75rem; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+.rst-info { font-size: 0.85rem; }
+.rst-sub { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+.rev-list { max-height: 50vh; overflow-y: auto; }
+.rev-list li { display: block; padding: 0.7rem 0.85rem; }
+.rev-list label { display: flex; gap: 0.7rem; align-items: flex-start; cursor: pointer; }
+.rev-list input[type="checkbox"], .rev-rules input[type="checkbox"] { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; flex-shrink: 0; accent-color: var(--accent); }
+.rev-body { min-width: 0; flex: 1; }
+.rev-tag { display: block; margin-top: 0.2rem; font-size: 0.75rem; color: var(--muted); }
+.rev-rules { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+.rev-rules.hide { display: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span id="greet" class="title">Hello, User</span>
+    <button type="button" id="cfgBtn" class="icon-btn" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main view -->
+  <div id="mainView">
+    <input type="search" id="qIn" placeholder="Search shortcut or name..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus>
+    <div id="note" class="msg hide" role="status" aria-live="polite"></div>
+    <ul id="list"></ul>
+    <div class="grid2">
+      <button type="button" id="openAdd" class="btn">+ Add</button>
+      <button type="button" id="delMode" class="btn">Delete</button>
+      <button type="button" id="expBtn" class="btn">Export</button>
+      <button type="button" id="impBtn" class="btn">Import</button>
+    </div>
+    <input type="file" id="impFile" accept=".json,application/json" hidden>
+  </div>
+
+  <!-- Settings -->
+  <section id="cfgPanel" class="panel">
+    <h2 class="panel-title">Settings</h2>
+    <div><label class="lbl" for="uName">Username (stored on this device only)</label><input type="text" id="uName" maxlength="20" placeholder="Alex234" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div><label class="lbl" for="uRec">Visible recent sites (0 = none)</label><input type="number" id="uRec" min="0" max="50" inputmode="numeric"></div>
+    <div class="grid2">
+      <button type="button" id="saveCfg" class="btn btn-pri">Save</button>
+      <button type="button" id="cancelCfg" class="btn">Cancel</button>
+      <button type="button" id="advBtn" class="btn">Advanced</button>
+      <a id="aboutLink" class="btn" href="https://github.com/gg-in/gg-in.github.io" target="_blank" rel="noopener noreferrer">About</a>
+    </div>
+  </section>
+
+  <!-- Advanced -->
+  <section id="advPanel" class="panel">
+    <h2 class="panel-title">Advanced Rules</h2>
+    <p class="hint">Order of power: exact addresses, blocked words, characters, domains, login words.</p>
+    <div>
+      <span class="lbl">Brand characters</span>
+      <div class="pills">
+        <span class="pill mono fixed">a-z</span>
+        <button type="button" class="pill mono" data-opt="digits">0-9</button>
+        <button type="button" class="pill mono" data-opt="hyphen">-</button>
+        <button type="button" class="pill mono" data-opt="underscore">_</button>
+      </div>
+    </div>
+    <div>
+      <span class="lbl">Domains</span>
+      <div class="pills"><span class="pill mono fixed">.com</span></div>
+      <input type="text" id="advTlds" class="mono spaced" placeholder=".org .net .edu .gov" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="More allowed domains">
+    </div>
+    <div><label class="lbl" for="advCc">Country suffixes (optional, e.g. .ar .uk)</label><input type="text" id="advCc" class="mono" placeholder=".ar .uk" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div>
+      <span class="lbl">Login words</span>
+      <div class="pills"><span class="pill mono fixed">/login</span></div>
+      <input type="text" id="advPaths" class="mono spaced" placeholder="signin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Extra login words">
+    </div>
+    <div>
+      <label class="lbl" for="excIn">Allowed exact addresses</label>
+      <div class="row-add">
+        <input type="text" id="excIn" class="mono" placeholder="https://..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <button type="button" id="addExc" class="btn btn-pri">+ Add</button>
+      </div>
+      <div id="excBox" class="chip-list"></div>
+    </div>
+    <div>
+      <label class="lbl" for="blkIn">Blocked words (3 letters or more)</label>
+      <div class="row-add">
+        <input type="text" id="blkIn" class="mono" placeholder="word to block..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <button type="button" id="addBlk" class="btn btn-pri">+ Add</button>
+      </div>
+      <div id="blkBox" class="chip-list"></div>
+    </div>
+    <div class="grid2">
+      <button type="button" id="saveAdv" class="btn btn-pri">Apply</button>
+      <button type="button" id="rstOpenBtn" class="btn btn-subtle">Reset</button>
+    </div>
+    <button type="button" id="backAdv" class="btn btn-full">Back</button>
+  </section>
+
+  <!-- Reset -->
+  <section id="rstPanel" class="panel">
+    <h2 class="panel-title">Reset Rules (Your sites are safe)</h2>
+    <div class="rst-row"><div class="rst-info">Brand characters<span class="rst-sub">Back to a-z only</span></div><button type="button" class="btn btn-subtle" data-rst="chars">Reset</button></div>
+    <div class="rst-row"><div class="rst-info">Domains<span class="rst-sub">.com .org .net .edu .gov</span></div><button type="button" class="btn btn-subtle" data-rst="tlds">Reset</button></div>
+    <div class="rst-row"><div class="rst-info">Country suffixes<span class="rst-sub">Clear all countries</span></div><button type="button" class="btn btn-subtle" data-rst="countries">Reset</button></div>
+    <div class="rst-row"><div class="rst-info">Login words<span class="rst-sub">Clear extras (keeps /login)</span></div><button type="button" class="btn btn-subtle" data-rst="paths">Reset</button></div>
+    <div class="rst-row"><div class="rst-info">Allowed exact addresses<span class="rst-sub">Restore missing defaults (keeps yours)</span></div><button type="button" class="btn btn-subtle" data-rst="exceptions">Reset</button></div>
+    <div class="rst-row"><div class="rst-info">Blocked words<span class="rst-sub">Restore missing defaults (keeps yours)</span></div><button type="button" class="btn btn-subtle" data-rst="blocked">Reset</button></div>
+    <button type="button" id="closeRst" class="btn btn-full">Back</button>
+  </section>
+
+  <!-- Add site -->
+  <section id="addPanel" class="panel">
+    <h2 class="panel-title">Add Site</h2>
+    <div><label class="lbl" for="sUrl">Official HTTPS address</label><input type="text" id="sUrl" class="mono" placeholder="github.com/login" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div id="preview" class="msg">Type or paste an address to verify it.</div>
+    <div><label class="lbl" for="sName">Name</label><input type="text" id="sName" maxlength="40" placeholder="github" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div><label class="lbl" for="sCode">Shortcut (optional)</label><input type="text" id="sCode" class="mono" maxlength="8" placeholder="gh" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div class="grid2">
+      <button type="button" id="saveSite" class="btn btn-pri">Save</button>
+      <button type="button" id="cancelSite" class="btn">Cancel</button>
+    </div>
+  </section>
+
+  <!-- Import review -->
+  <section id="impPanel" class="panel">
+    <h2 class="panel-title">Review import</h2>
+    <p id="impSummary" class="hint"></p>
+    <ul id="impList" class="rev-list"></ul>
+    <label id="impRulesRow" class="rev-rules"><input type="checkbox" id="impRules"><span>Also use the rules from this file</span></label>
+    <div class="grid2">
+      <button type="button" id="impConfirm" class="btn btn-pri">Add selected</button>
+      <button type="button" id="impCancel" class="btn">Cancel</button>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+
+// This page must never run inside a frame (clickjacking).
+if (window.top !== window.self) {
+  document.body.textContent = "This page cannot run inside a frame. Open gg-in.github.io directly.";
+  throw new Error("framed");
+}
+
+const KEY = "ggin_state_v7";
+const OLD_KEY = "ggin_state_v6";
+const MAX_IMPORT_BYTES = 200 * 1024;
+const MAX_ITEMS = 500;
+const MIN_BLOCKED = 3;
+
+const DEF_RULES = {
+  digits: false, hyphen: false, underscore: false,
+  tlds: ["com", "org", "net", "edu", "gov"],
+  countries: [],
+  paths: ["login"],
+  exceptions: [
+    "https://gg-in.github.io/",
+    "https://accounts.google.com/",
+    "https://my.1password.com/signin"
+  ],
+  blocked: ["1ogin", "goog1e", "rnicrosoft"]
+};
+const DEF_SITES = [
+  { id: "1", name: "gg-in", code: "gg", url: "https://gg-in.github.io/" },
+  { id: "2", name: "github", code: "gh", url: "https://github.com/login" }
+];
+
+const $ = id => document.getElementById(id);
+const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function el(tag, cls, txt) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt) n.textContent = txt;
+  return n;
+}
+
+// ---- Address normalization -------------------------------------------------
+function normUrl(raw) {
+  let t = typeof raw === "string" ? raw.trim() : "";
+  if (!t || t.length > 2048) return null;
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(t)) {
+    if (!t.toLowerCase().startsWith("https://")) return null;
+  } else {
+    t = "https://" + t;
+  }
+  if (!/^https:\/\/[a-z0-9._\/-]+$/i.test(t) || t.slice(8).includes("//")) return null;
+  try {
+    const u = new URL(t);
+    if (u.protocol !== "https:" || u.username || u.password || u.port) return null;
+    if (u.search || u.hash) return null;
+    if (!u.hostname || u.hostname.endsWith(".") || u.hostname.startsWith("[") || /^[0-9.]+$/.test(u.hostname)) return null;
+    if (u.hostname.split(".").some(p => p.startsWith("xn--"))) return null;
+    return u;
+  } catch {
+    return null;
+  }
+}
+// Same address with or without a final slash.
+function keyOf(u) { return "https://" + u.hostname.toLowerCase() + u.pathname.replace(/\/+$/, ""); }
+function safeKey(raw) { const u = normUrl(raw); return u ? keyOf(u) : ""; }
+
+// ---- Sanitizing (used for stored data and imported files) ------------------
+function cleanList(arr, re) {
+  if (!Array.isArray(arr)) return null;
+  return [...new Set(arr
+    .filter(x => typeof x === "string")
+    .map(x => x.trim().toLowerCase().replace(/^\.+|^\/+/, ""))
+    .filter(x => re.test(x)))];
+}
+
+function sanitizeCfg(rawCfg) {
+  const c = rawCfg && typeof rawCfg === "object" ? rawCfg : {};
+  const tldsIn = cleanList(c.tlds, /^[a-z]{2,12}$/);
+  const tlds = ["com", ...(tldsIn ? tldsIn : DEF_RULES.tlds).filter(x => x !== "com")];
+  const countries = cleanList(c.countries, /^[a-z]{2}$/) || [];
+  const pathsIn = cleanList(c.paths, /^[a-z0-9-]{1,24}$/);
+  const paths = ["login", ...(pathsIn || []).filter(x => x !== "login")];
+
+  let exceptions = [...DEF_RULES.exceptions];
+  if (Array.isArray(c.exceptions)) {
+    const seen = new Set();
+    exceptions = [];
+    for (const x of c.exceptions.slice(0, MAX_ITEMS)) {
+      const u = normUrl(x);
+      if (u && !seen.has(keyOf(u))) { seen.add(keyOf(u)); exceptions.push(u.href); }
+    }
+  }
+  let blocked = [...DEF_RULES.blocked];
+  if (Array.isArray(c.blocked)) {
+    blocked = [...new Set(c.blocked.slice(0, MAX_ITEMS)
+      .filter(x => typeof x === "string")
+      .map(x => x.trim().toLowerCase().replace(/[^a-z0-9_-]/g, ""))
+      .filter(x => x.length >= MIN_BLOCKED && x.length <= 30))];
+  }
+  const rec = parseInt(c.recent, 10);
+  return {
+    user: typeof c.user === "string" ? c.user.replace(/[^a-zA-Z0-9 _-]/g, "").trim().slice(0, 20) : "",
+    recent: Number.isFinite(rec) ? Math.min(50, Math.max(0, rec)) : 5,
+    digits: typeof c.digits === "boolean" ? c.digits : DEF_RULES.digits,
+    hyphen: typeof c.hyphen === "boolean" ? c.hyphen : DEF_RULES.hyphen,
+    underscore: typeof c.underscore === "boolean" ? c.underscore : DEF_RULES.underscore,
+    tlds, countries, paths, exceptions, blocked
+  };
+}
+
+function cleanName(v) {
+  if (typeof v !== "string") return "";
+  return v.replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, " ")
+    .replace(/\s+/g, " ").trim().slice(0, 40);
+}
+function cleanCode(v) { return typeof v === "string" ? v.trim().toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8) : ""; }
+
+function sanitizeSites(rawSites) {
+  if (!Array.isArray(rawSites)) return [];
+  const seenIds = new Set();
+  const seenKeys = new Set();
+  const out = [];
+  for (const s of rawSites.slice(0, MAX_ITEMS * 2)) {
+    if (!s || typeof s !== "object") continue;
+    const u = normUrl(s.url);
+    if (!u || seenKeys.has(keyOf(u))) continue;
+    seenKeys.add(keyOf(u));
+    let id = typeof s.id === "string" && s.id.trim() ? s.id.trim().slice(0, 40) : makeId();
+    while (seenIds.has(id)) id = makeId();
+    seenIds.add(id);
+    out.push({ id, name: cleanName(s.name) || u.hostname.toLowerCase(), code: cleanCode(s.code), url: u.href });
+  }
+  return out;
+}
+
+function loadState() {
+  for (const k of [KEY, OLD_KEY]) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(k) || "null");
+      if (raw && raw.cfg && Array.isArray(raw.sites)) return { cfg: sanitizeCfg(raw.cfg), sites: sanitizeSites(raw.sites) };
+    } catch {}
+  }
+  return { cfg: sanitizeCfg(DEF_RULES), sites: DEF_SITES.map(s => ({ ...s })) };
+}
+
+let state = loadState();
+let deleting = false;
+let pendingKey = "";   // address the user explicitly allowed in the Add panel
+let pendingImport = null;
+
+function showNote(text, kind) {
+  const n = $("note");
+  n.textContent = text;
+  n.className = "msg" + (kind ? " " + kind : "");
+}
+function hideNote() { $("note").className = "msg hide"; $("note").textContent = ""; }
+
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+  catch { showNote("Could not save: browser storage is full or blocked.", "err"); return false; }
+}
+// Applies a change only if it could be stored.
+function commit(next) {
+  const prev = state;
+  state = next;
+  if (saveState()) return true;
+  state = prev;
+  return false;
+}
+
+// ---- Rules -----------------------------------------------------------------
+function excKeys() { return state.cfg.exceptions.map(safeKey).filter(Boolean); }
+
+function checkUrl(raw) {
+  const u = normUrl(raw);
+  if (!u) return { ok: false, formOk: false, err: "Blocked: only clean HTTPS addresses are allowed (no http, ports, queries, IP numbers or xn-- international names)." };
+
+  const host = u.hostname.toLowerCase();
+  const key = keyOf(u);
+  const seg = u.pathname.replace(/^\/+|\/+$/g, "");
+  const base = { href: u.href, host, key, path: seg ? "/" + seg : "", formOk: true };
+
+  if (excKeys().includes(key)) return { ...base, ok: true, isExc: true };
+
+  const bare = host.replace(/^www\./, "");
+  const parts = bare.split(".");
+  const fail = err => ({ ...base, ok: false, err });
+
+  if (parts.some(p => state.cfg.blocked.some(w => p.includes(w)))) return fail("Blocked: matches a word in your blocked list.");
+  if (parts.some(p => p.startsWith("xn--"))) return fail("Blocked: international (xn--) domains are disabled.");
+  if (parts.length < 2) return fail("Blocked: enter a complete domain.");
+  if (parts.length > 3) return fail("Blocked: subdomains are disabled.");
+
+  const allowChars = "a-z" + (state.cfg.digits ? "0-9" : "") + (state.cfg.hyphen ? "\\-" : "") + (state.cfg.underscore ? "_" : "");
+  if (!new RegExp("^[" + allowChars + "]+$").test(parts[0])) return fail("Blocked: the name uses disabled characters.");
+
+  if (parts.length === 2) {
+    const ext = parts[1];
+    if (!state.cfg.tlds.includes(ext) && !state.cfg.countries.includes(ext)) return fail("Blocked: ." + ext + " is not enabled.");
+  } else {
+    if (!state.cfg.tlds.includes(parts[1])) return fail("Blocked: subdomains are disabled.");
+    if (!state.cfg.countries.includes(parts[2])) return fail("Blocked: country suffix ." + parts[2] + " is not enabled.");
+  }
+  if (seg && !state.cfg.paths.includes(seg)) return fail("Blocked: /" + seg + " is not an allowed login word.");
+  return { ...base, ok: true, isExc: false };
+}
+
+// ---- Views -----------------------------------------------------------------
+const PANELS = ["cfgPanel", "advPanel", "rstPanel", "addPanel", "impPanel"];
+function showView(panelId) {
+  PANELS.forEach(id => $(id).classList.remove("open"));
+  if (panelId) { $("mainView").classList.add("hidden"); $(panelId).classList.add("open"); }
+  else { $("mainView").classList.remove("hidden"); }
+}
+
+// Host in green (the only thing the user has to check) and the path in grey.
+function hostLine(c) {
+  const line = el("div", "u-line mono");
+  line.appendChild(el("span", "c-root", c.host));
+  if (c.path) line.appendChild(el("span", "c-dim", c.path));
+  return line;
+}
+
+function render() {
+  hideNote();
+  $("greet").textContent = "Hello, " + (state.cfg.user || "User");
+  const q = $("qIn").value.trim().toLowerCase();
+  const visible = q
+    ? state.sites.filter(s => (s.code && s.code.startsWith(q)) || s.name.toLowerCase().includes(q) || s.url.toLowerCase().includes(q))
+    : (deleting ? state.sites : state.sites.slice(0, state.cfg.recent));
+
+  const ul = $("list");
+  ul.textContent = "";
+  visible.forEach(s => {
+    const c = checkUrl(s.url);
+    if (!c.ok) return;
+    const li = el("li");
+    const a = el("a");
+    a.href = c.href;
+    a.rel = "noopener noreferrer";
+    a.appendChild(el("div", "s-name", s.name));
+    a.appendChild(hostLine(c));
+
+    const tools = el("div", "tools");
+    if (s.code) tools.appendChild(el("span", "code-tag mono", s.code));
+    if (deleting) {
+      const del = el("button", "icon-btn del", "\u00d7");
+      del.type = "button";
+      del.setAttribute("aria-label", "Delete " + s.name);
+      del.onclick = () => {
+        if (!confirm("Delete \"" + s.name + "\"?")) return;
+        if (commit({ cfg: state.cfg, sites: state.sites.filter(x => x.id !== s.id) })) render();
+      };
+      tools.appendChild(del);
+    }
+    li.appendChild(a);
+    li.appendChild(tools);
+    ul.appendChild(li);
+  });
+}
+
+// ---- Settings --------------------------------------------------------------
+$("cfgBtn").onclick = () => {
+  if (PANELS.some(id => $(id).classList.contains("open"))) { showView(null); return; }
+  $("uName").value = state.cfg.user;
+  $("uRec").value = state.cfg.recent;
+  showView("cfgPanel");
+};
+$("saveCfg").onclick = () => {
+  const user = $("uName").value.replace(/[^a-zA-Z0-9 _-]/g, "").trim().slice(0, 20);
+  const rec = parseInt($("uRec").value, 10);
+  const recent = Number.isFinite(rec) ? Math.min(50, Math.max(0, rec)) : 0;
+  if (commit({ cfg: { ...state.cfg, user, recent }, sites: state.sites })) { showView(null); render(); }
+};
+$("cancelCfg").onclick = () => showView(null);
+
+// ---- Advanced --------------------------------------------------------------
+function renderChips(boxId, arr, label, onRemove) {
+  const box = $(boxId);
+  box.textContent = "";
+  arr.forEach((val, i) => {
+    const row = el("div", "chip-item mono");
+    row.appendChild(el("span", "", val));
+    const rm = el("button", "chip-rm", "\u00d7");
+    rm.type = "button";
+    rm.setAttribute("aria-label", "Remove " + val);
+    rm.onclick = () => {
+      if (!confirm("Remove \"" + val + "\" from " + label + "?")) return;
+      const cfg = { ...state.cfg };
+      onRemove(cfg, i);
+      if (commit({ cfg, sites: state.sites })) { syncAdvUI(); render(); }
+    };
+    row.appendChild(rm);
+    box.appendChild(row);
+  });
+}
+
+function syncAdvUI() {
+  document.querySelectorAll(".pill[data-opt]").forEach(b => b.classList.toggle("on", !!state.cfg[b.dataset.opt]));
+  $("advTlds").value = state.cfg.tlds.filter(x => x !== "com").map(x => "." + x).join(" ");
+  $("advCc").value = state.cfg.countries.map(x => "." + x).join(" ");
+  $("advPaths").value = state.cfg.paths.filter(x => x !== "login").join(" ");
+  renderChips("excBox", state.cfg.exceptions, "allowed addresses", (cfg, i) => { cfg.exceptions = cfg.exceptions.filter((_, j) => j !== i); });
+  renderChips("blkBox", state.cfg.blocked, "blocked words", (cfg, i) => { cfg.blocked = cfg.blocked.filter((_, j) => j !== i); });
+}
+
+$("advBtn").onclick = () => { syncAdvUI(); showView("advPanel"); };
+$("backAdv").onclick = () => showView("cfgPanel");
+$("rstOpenBtn").onclick = () => showView("rstPanel");
+$("closeRst").onclick = () => { syncAdvUI(); showView("advPanel"); };
+document.querySelectorAll(".pill[data-opt]").forEach(b => { b.onclick = () => b.classList.toggle("on"); });
+
+document.querySelectorAll("[data-rst]").forEach(btn => {
+  btn.onclick = () => {
+    const part = btn.dataset.rst;
+    if (!confirm("Reset " + part + " to default?")) return;
+    const cfg = { ...state.cfg };
+    if (part === "chars") { cfg.digits = false; cfg.hyphen = false; cfg.underscore = false; }
+    if (part === "tlds") cfg.tlds = [...DEF_RULES.tlds];
+    if (part === "countries") cfg.countries = [];
+    if (part === "paths") cfg.paths = [...DEF_RULES.paths];
+    if (part === "exceptions") {
+      const have = new Set(cfg.exceptions.map(safeKey));
+      cfg.exceptions = cfg.exceptions.concat(DEF_RULES.exceptions.filter(u => !have.has(safeKey(u))));
+    }
+    if (part === "blocked") cfg.blocked = cfg.blocked.concat(DEF_RULES.blocked.filter(w => !cfg.blocked.includes(w)));
+    if (!commit({ cfg, sites: state.sites })) return;
+    render();
+    btn.textContent = "Done";
+    setTimeout(() => { btn.textContent = "Reset"; }, 900);
+  };
+});
+
+function addExc() {
+  const u = normUrl($("excIn").value);
+  if (!u) { alert("Enter a valid HTTPS address."); return; }
+  if (excKeys().includes(keyOf(u))) { alert("This address is already allowed."); return; }
+  if (commit({ cfg: { ...state.cfg, exceptions: state.cfg.exceptions.concat(u.href) }, sites: state.sites })) {
+    $("excIn").value = "";
+    syncAdvUI();
+    render();
+  }
+}
+function addBlk() {
+  const w = $("blkIn").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+  if (w.length < MIN_BLOCKED) { alert("Use at least " + MIN_BLOCKED + " characters (a-z, 0-9, -, _)."); return; }
+  if (state.cfg.blocked.includes(w)) { alert("This word is already blocked."); return; }
+  if (commit({ cfg: { ...state.cfg, blocked: state.cfg.blocked.concat(w) }, sites: state.sites })) {
+    $("blkIn").value = "";
+    syncAdvUI();
+    render();
+  }
+}
+$("addExc").onclick = addExc;
+$("addBlk").onclick = addBlk;
+$("excIn").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addExc(); } };
+$("blkIn").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addBlk(); } };
+
+$("saveAdv").onclick = () => {
+  const tokens = (v, re) => [...new Set(v.toLowerCase().split(/\s+/).map(s => s.replace(/^\.+|^\/+/, "")).filter(s => re.test(s)))];
+  const cfg = { ...state.cfg };
+  document.querySelectorAll(".pill[data-opt]").forEach(b => { cfg[b.dataset.opt] = b.classList.contains("on"); });
+  cfg.tlds = ["com", ...tokens($("advTlds").value, /^[a-z]{2,12}$/).filter(x => x !== "com")];
+  cfg.countries = tokens($("advCc").value, /^[a-z]{2}$/);
+  cfg.paths = ["login", ...tokens($("advPaths").value, /^[a-z0-9-]{1,24}$/).filter(x => x !== "login")];
+  if (commit({ cfg, sites: state.sites })) { showView(null); render(); }
+};
+
+// ---- Add site --------------------------------------------------------------
+function previewBox(kind) { const p = $("preview"); p.textContent = ""; p.className = "msg" + (kind ? " " + kind : ""); return p; }
+
+function updatePreview() {
+  const raw = $("sUrl").value;
+  if (!raw.trim()) { previewBox().textContent = "Type or paste an address to verify it."; return; }
+  const c = checkUrl(raw);
+  if (c.ok) {
+    const p = previewBox("ok");
+    p.appendChild(el("div", "", c.isExc ? "Allowed address:" : "Verified:"));
+    p.appendChild(hostLine(c));
+    return;
+  }
+  if (c.formOk && pendingKey === c.key) {
+    const p = previewBox("ok");
+    p.appendChild(el("div", "", "Allowed as an exact address:"));
+    p.appendChild(hostLine(c));
+    return;
+  }
+  const p = previewBox("err");
+  p.appendChild(el("div", "", c.err));
+  if (c.formOk) {
+    p.appendChild(hostLine(c));
+    const b = el("button", "btn btn-subtle", "Allow this exact address");
+    b.type = "button";
+    b.onclick = () => { pendingKey = c.key; updatePreview(); };
+    p.appendChild(b);
+  }
+}
+
+function resetAddForm() {
+  $("sUrl").value = ""; $("sName").value = ""; $("sCode").value = "";
+  pendingKey = "";
+  updatePreview();
+}
+
+$("openAdd").onclick = () => { resetAddForm(); showView("addPanel"); $("sUrl").focus(); };
+$("cancelSite").onclick = () => { resetAddForm(); showView(null); };
+$("sUrl").oninput = () => { pendingKey = ""; updatePreview(); };
+
+$("saveSite").onclick = () => {
+  const c = checkUrl($("sUrl").value);
+  const allowedNow = !c.ok && c.formOk && pendingKey === c.key;
+  if (!c.ok && !allowedNow) { updatePreview(); $("sUrl").focus(); return; }
+
+  const problem = msg => { const p = previewBox("err"); p.textContent = msg; };
+  if (state.sites.some(s => safeKey(s.url) === c.key)) { problem("This address is already in your list."); return; }
+  const code = cleanCode($("sCode").value);
+  const clash = code ? state.sites.find(s => s.code === code) : null;
+  if (clash) { problem("The shortcut \"" + code + "\" is already used by " + clash.name + "."); return; }
+
+  const name = cleanName($("sName").value) || c.host;
+  const cfg = allowedNow ? { ...state.cfg, exceptions: state.cfg.exceptions.concat(c.href) } : state.cfg;
+  const next = { cfg, sites: [{ id: makeId(), name, code, url: c.href }].concat(state.sites) };
+  if (commit(next)) { resetAddForm(); showView(null); render(); }
+};
+
+// ---- Delete mode, search ---------------------------------------------------
+$("delMode").onclick = () => {
+  deleting = !deleting;
+  $("delMode").textContent = deleting ? "Done" : "Delete";
+  $("delMode").classList.toggle("btn-danger-on", deleting);
+  render();
+};
+
+$("qIn").oninput = render;
+$("qIn").onkeydown = e => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const q = $("qIn").value.trim().toLowerCase();
+  if (!q) return;
+  const valid = state.sites.filter(s => checkUrl(s.url).ok);
+  const exact = valid.find(s => s.code && s.code === q);
+  const matches = valid.filter(s => (s.code && s.code.startsWith(q)) || s.name.toLowerCase().includes(q) || s.url.toLowerCase().includes(q));
+  const hit = exact || (matches.length === 1 ? matches[0] : null);
+  if (!hit) { showNote("No exact match. Type the full shortcut or a more specific name."); return; }
+  const c = checkUrl(hit.url);
+  if (c.ok) window.location.href = c.href;
+};
+
+// ---- Export / Import -------------------------------------------------------
+$("expBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify({ app: "gg-in", version: 2, cfg: state.cfg, sites: state.sites }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "gg-in-backup.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+$("impBtn").onclick = () => $("impFile").click();
+
+function updateImpButton() {
+  const n = $("impList").querySelectorAll("input[type=checkbox]:checked").length;
+  $("impConfirm").textContent = "Add selected (" + n + ")";
+  $("impConfirm").disabled = n === 0;
+}
+
+function showImportReview(rows, notes, fileCfg) {
+  pendingImport = { rows, fileCfg };
+  const list = $("impList");
+  list.textContent = "";
+  rows.forEach((r, i) => {
+    const li = el("li");
+    const label = el("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = r.checked;
+    box.dataset.i = String(i);
+    box.onchange = updateImpButton;
+    const body = el("div", "rev-body");
+    if (r.kind === "site") body.appendChild(el("div", "s-name", r.name));
+    body.appendChild(hostLine(r.c));
+    if (r.kind === "exc") body.appendChild(el("span", "rev-tag", "exact address (skips your rules)"));
+    else if (r.needsExc && r.viaFile) body.appendChild(el("span", "rev-tag", "exact address (skips your rules)"));
+    else if (r.needsExc) body.appendChild(el("span", "rev-tag", "not allowed by your current rules"));
+    label.appendChild(box);
+    label.appendChild(body);
+    li.appendChild(label);
+    list.appendChild(li);
+  });
+  $("impRules").checked = false;
+  $("impRulesRow").classList.toggle("hide", !fileCfg);
+  $("impSummary").textContent = rows.length + " item(s) found" + notes + ". Check each green address. Nothing is added until you confirm.";
+  updateImpButton();
+  showView("impPanel");
+}
+
+$("impFile").onchange = () => {
+  const f = $("impFile").files[0];
+  $("impFile").value = "";
+  if (!f) return;
+  if (f.size > MAX_IMPORT_BYTES) { showNote("Backup file is too large.", "err"); return; }
+  const reader = new FileReader();
+  reader.onerror = () => showNote("Could not read the file.", "err");
+  reader.onload = () => {
+    let data;
+    try { data = JSON.parse(reader.result); } catch { showNote("Invalid backup file.", "err"); return; }
+    const rawSites = Array.isArray(data) ? data : (data && Array.isArray(data.sites) ? data.sites : null);
+    if (!rawSites) { showNote("Invalid backup file.", "err"); return; }
+    const fileCfg = data && !Array.isArray(data) && data.cfg && typeof data.cfg === "object" ? data.cfg : null;
+
+    const fileExc = new Map();
+    if (fileCfg && Array.isArray(fileCfg.exceptions)) {
+      for (const x of fileCfg.exceptions.slice(0, MAX_ITEMS)) { const u = normUrl(x); if (u) fileExc.set(keyOf(u), u.href); }
+    }
+    const haveSites = new Set(state.sites.map(s => safeKey(s.url)));
+    const haveExc = new Set(excKeys());
+    const rows = [];
+    const used = new Set();
+    let dup = 0;
+    let dropped = Math.max(0, rawSites.length - sanitizeSites(rawSites).length);
+
+    for (const s of sanitizeSites(rawSites.slice(0, MAX_ITEMS))) {
+      const k = safeKey(s.url);
+      if (haveSites.has(k)) { dup++; continue; }
+      used.add(k);
+      const c = checkUrl(s.url);
+      const viaFile = !c.ok && fileExc.has(k);
+      rows.push({ kind: "site", name: s.name, code: s.code, url: s.url, key: k, c, needsExc: !c.ok, viaFile, checked: c.ok || viaFile });
+    }
+    for (const [k, href] of fileExc) {
+      if (used.has(k) || haveExc.has(k) || haveSites.has(k)) continue;
+      const u = new URL(href);
+      rows.push({ kind: "exc", url: href, key: k, c: { host: u.hostname, path: u.pathname.replace(/\/+$/, "") }, needsExc: false, viaFile: true, checked: true });
+    }
+
+    let notes = "";
+    if (dup) notes += ", " + dup + " already in your list";
+    if (dropped) notes += ", " + dropped + " invalid ignored";
+    if (!rows.length) { showNote("Nothing new to import" + notes + ".", "ok"); return; }
+    showImportReview(rows, notes, fileCfg);
+  };
+  reader.readAsText(f);
+};
+
+$("impCancel").onclick = () => { pendingImport = null; $("impList").textContent = ""; showView(null); };
+
+$("impConfirm").onclick = () => {
+  if (!pendingImport) return;
+  const picked = [...$("impList").querySelectorAll("input[type=checkbox]:checked")].map(b => pendingImport.rows[parseInt(b.dataset.i, 10)]).filter(Boolean);
+  let cfg = { ...state.cfg };
+  if ($("impRules").checked && pendingImport.fileCfg) {
+    const f = sanitizeCfg(pendingImport.fileCfg);
+    cfg = { ...cfg, digits: f.digits, hyphen: f.hyphen, underscore: f.underscore, tlds: f.tlds, countries: f.countries, paths: f.paths, blocked: f.blocked };
+  }
+  const excHave = new Set(cfg.exceptions.map(safeKey));
+  const codes = new Set(state.sites.map(s => s.code).filter(Boolean));
+  const exceptions = [...cfg.exceptions];
+  const added = [];
+  for (const r of picked) {
+    if ((r.kind === "exc" || r.needsExc) && !excHave.has(r.key)) { excHave.add(r.key); exceptions.push(new URL(r.url).href); }
+    if (r.kind === "site") {
+      const code = r.code && !codes.has(r.code) ? r.code : "";
+      if (code) codes.add(code);
+      added.push({ id: makeId(), name: r.name, code, url: r.url });
+    }
+  }
+  cfg.exceptions = exceptions;
+  if (commit({ cfg, sites: state.sites.concat(added) })) {
+    pendingImport = null;
+    $("impList").textContent = "";
+    showView(null);
+    render();
+    showNote("Imported " + picked.length + " item(s).", "ok");
+  }
+};
+
+document.addEventListener("keydown", e => { if (e.key === "Escape" && PANELS.some(id => $(id).classList.contains("open"))) showView(null); });
+
+updatePreview();
+render();
+</script>
+</body>
+</html>
