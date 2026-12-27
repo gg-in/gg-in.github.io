@@ -6,7 +6,7 @@
 <title>gg-in</title>
 <meta name="theme-color" content="#0b1120">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Pw83WvrAyJkXQVmMn45jYzFVAWdjmqV1s785sCePBZA='; style-src 'sha256-ddTN0SUrR0CONNJZNox+cRqDaN60d13EKgKi/g6VXxU='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r0x3Efpnp5eGHQ29trlKrjxLglD6lq80ZwegdUIQD/A='; style-src 'sha256-ddTN0SUrR0CONNJZNox+cRqDaN60d13EKgKi/g6VXxU='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxMzFjMzEiIHN0cm9rZT0iIzI2MzU1NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTMyIDExTDE1IDE5djEzYzAgMTEgNy4zIDIxLjIgMTcgMjQgOS43LTIuOCAxNy0xMyAxNy0yNFYxOUwzMiAxMXoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTI0IDMybDYgNiAxMS0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjJjNTVlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
 <style>
 :root {
@@ -135,7 +135,7 @@ li a { flex: 1; padding: 0.85rem 1rem; text-decoration: none; color: var(--text)
   <!-- Settings -->
   <section id="cfgPanel" class="panel">
     <h2 class="panel-title">Settings</h2>
-    <div><label class="lbl" for="uName">Username (stored on this device only)</label><input type="text" id="uName" maxlength="20" placeholder="Alex234" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div><label class="lbl" for="uName">Username (stored on this device only)</label><input type="text" id="uName" maxlength="20" placeholder="Anna" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
     <div><label class="lbl" for="uRec">Visible recent sites (0 = none)</label><input type="number" id="uRec" min="0" max="50" inputmode="numeric"></div>
     <div class="grid2">
       <button type="button" id="saveCfg" class="btn btn-pri">Save</button>
@@ -160,14 +160,12 @@ li a { flex: 1; padding: 0.85rem 1rem; text-decoration: none; color: var(--text)
     </div>
     <div>
       <span class="lbl">Domains</span>
-      <div class="pills"><span class="pill mono fixed">.com</span></div>
-      <input type="text" id="advTlds" class="mono spaced" placeholder=".org .net .edu .gov" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="More allowed domains">
+      <input type="text" id="advTlds" class="mono" placeholder=".com .org .net .edu .gov" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Allowed domains">
     </div>
     <div><label class="lbl" for="advCc">Country suffixes (optional, e.g. .ar .uk)</label><input type="text" id="advCc" class="mono" placeholder=".ar .uk" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
     <div>
       <span class="lbl">Login words</span>
-      <div class="pills"><span class="pill mono fixed">/login</span></div>
-      <input type="text" id="advPaths" class="mono spaced" placeholder="signin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Extra login words">
+      <input type="text" id="advPaths" class="mono" placeholder="/login /signin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Allowed login words">
     </div>
     <div>
       <label class="lbl" for="excIn">Allowed exact addresses</label>
@@ -198,7 +196,7 @@ li a { flex: 1; padding: 0.85rem 1rem; text-decoration: none; color: var(--text)
     <div class="rst-row"><div class="rst-info">Brand characters<span class="rst-sub">Back to a-z only</span></div><button type="button" class="btn btn-subtle" data-rst="chars">Reset</button></div>
     <div class="rst-row"><div class="rst-info">Domains<span class="rst-sub">.com .org .net .edu .gov</span></div><button type="button" class="btn btn-subtle" data-rst="tlds">Reset</button></div>
     <div class="rst-row"><div class="rst-info">Country suffixes<span class="rst-sub">Clear all countries</span></div><button type="button" class="btn btn-subtle" data-rst="countries">Reset</button></div>
-    <div class="rst-row"><div class="rst-info">Login words<span class="rst-sub">Clear extras (keeps /login)</span></div><button type="button" class="btn btn-subtle" data-rst="paths">Reset</button></div>
+    <div class="rst-row"><div class="rst-info">Login words<span class="rst-sub">Back to /login</span></div><button type="button" class="btn btn-subtle" data-rst="paths">Reset</button></div>
     <div class="rst-row"><div class="rst-info">Allowed exact addresses<span class="rst-sub">Restore missing defaults (keeps yours)</span></div><button type="button" class="btn btn-subtle" data-rst="exceptions">Reset</button></div>
     <div class="rst-row"><div class="rst-info">Blocked words<span class="rst-sub">Restore missing defaults (keeps yours)</span></div><button type="button" class="btn btn-subtle" data-rst="blocked">Reset</button></div>
     <button type="button" id="closeRst" class="btn btn-full">Back</button>
@@ -307,10 +305,10 @@ function cleanList(arr, re) {
 function sanitizeCfg(rawCfg) {
   const c = rawCfg && typeof rawCfg === "object" ? rawCfg : {};
   const tldsIn = cleanList(c.tlds, /^[a-z]{2,12}$/);
-  const tlds = ["com", ...(tldsIn ? tldsIn : DEF_RULES.tlds).filter(x => x !== "com")];
+  const tlds = tldsIn || [...DEF_RULES.tlds];
   const countries = cleanList(c.countries, /^[a-z]{2}$/) || [];
   const pathsIn = cleanList(c.paths, /^[a-z0-9-]{1,24}$/);
-  const paths = ["login", ...(pathsIn || []).filter(x => x !== "login")];
+  const paths = pathsIn || [...DEF_RULES.paths];
 
   let exceptions = [...DEF_RULES.exceptions];
   if (Array.isArray(c.exceptions)) {
@@ -376,7 +374,6 @@ function loadState() {
 
 let state = loadState();
 let deleting = false;
-let pendingKey = "";   // address the user explicitly allowed in the Add panel
 let pendingImport = null;
 
 function showNote(text, kind) {
@@ -458,19 +455,24 @@ function render() {
   const q = $("qIn").value.trim().toLowerCase();
   const visible = q
     ? state.sites.filter(s => (s.code && s.code.startsWith(q)) || s.name.toLowerCase().includes(q) || s.url.toLowerCase().includes(q))
-    : (deleting ? state.sites : state.sites.slice(0, state.cfg.recent));
+    : state.sites;
 
   const ul = $("list");
   ul.textContent = "";
-  visible.forEach(s => {
-    const c = checkUrl(s.url);
-    if (!c.ok) return;
+  // Count only what can be shown; blocked sites appear in Delete mode.
+  let shown = visible.map(s => ({ s, c: checkUrl(s.url) })).filter(x => x.c.ok || (deleting && x.c.formOk));
+  if (!q && !deleting) shown = shown.slice(0, state.cfg.recent);
+  const hidden = state.sites.filter(s => !checkUrl(s.url).ok).length;
+  if (hidden && !deleting) showNote(hidden + " saved site(s) hidden by your rules. Tap Delete to see them.");
+
+  shown.forEach(({ s, c }) => {
     const li = el("li");
     const a = el("a");
-    a.href = c.href;
+    if (c.ok) a.href = c.href;
     a.rel = "noopener noreferrer";
     a.appendChild(el("div", "s-name", s.name));
     a.appendChild(hostLine(c));
+    if (!c.ok) a.appendChild(el("span", "rev-tag", "Blocked by your rules"));
 
     const tools = el("div", "tools");
     if (s.code) tools.appendChild(el("span", "code-tag mono", s.code));
@@ -528,9 +530,9 @@ function renderChips(boxId, arr, label, onRemove) {
 
 function syncAdvUI() {
   document.querySelectorAll(".pill[data-opt]").forEach(b => b.classList.toggle("on", !!state.cfg[b.dataset.opt]));
-  $("advTlds").value = state.cfg.tlds.filter(x => x !== "com").map(x => "." + x).join(" ");
+  $("advTlds").value = state.cfg.tlds.map(x => "." + x).join(" ");
   $("advCc").value = state.cfg.countries.map(x => "." + x).join(" ");
-  $("advPaths").value = state.cfg.paths.filter(x => x !== "login").join(" ");
+  $("advPaths").value = state.cfg.paths.map(x => "/" + x).join(" ");
   renderChips("excBox", state.cfg.exceptions, "allowed addresses", (cfg, i) => { cfg.exceptions = cfg.exceptions.filter((_, j) => j !== i); });
   renderChips("blkBox", state.cfg.blocked, "blocked words", (cfg, i) => { cfg.blocked = cfg.blocked.filter((_, j) => j !== i); });
 }
@@ -591,9 +593,9 @@ $("saveAdv").onclick = () => {
   const tokens = (v, re) => [...new Set(v.toLowerCase().split(/\s+/).map(s => s.replace(/^\.+|^\/+/, "")).filter(s => re.test(s)))];
   const cfg = { ...state.cfg };
   document.querySelectorAll(".pill[data-opt]").forEach(b => { cfg[b.dataset.opt] = b.classList.contains("on"); });
-  cfg.tlds = ["com", ...tokens($("advTlds").value, /^[a-z]{2,12}$/).filter(x => x !== "com")];
+  cfg.tlds = tokens($("advTlds").value, /^[a-z]{2,12}$/);
   cfg.countries = tokens($("advCc").value, /^[a-z]{2}$/);
-  cfg.paths = ["login", ...tokens($("advPaths").value, /^[a-z0-9-]{1,24}$/).filter(x => x !== "login")];
+  cfg.paths = tokens($("advPaths").value, /^[a-z0-9-]{1,24}$/);
   if (commit({ cfg, sites: state.sites })) { showView(null); render(); }
 };
 
@@ -610,37 +612,26 @@ function updatePreview() {
     p.appendChild(hostLine(c));
     return;
   }
-  if (c.formOk && pendingKey === c.key) {
-    const p = previewBox("ok");
-    p.appendChild(el("div", "", "Allowed as an exact address:"));
-    p.appendChild(hostLine(c));
-    return;
-  }
   const p = previewBox("err");
   p.appendChild(el("div", "", c.err));
   if (c.formOk) {
     p.appendChild(hostLine(c));
-    const b = el("button", "btn btn-subtle", "Allow this exact address");
-    b.type = "button";
-    b.onclick = () => { pendingKey = c.key; updatePreview(); };
-    p.appendChild(b);
+    p.appendChild(el("div", "", "Exceptions are added only in Settings > Advanced."));
   }
 }
 
 function resetAddForm() {
   $("sUrl").value = ""; $("sName").value = ""; $("sCode").value = "";
-  pendingKey = "";
   updatePreview();
 }
 
 $("openAdd").onclick = () => { resetAddForm(); showView("addPanel"); $("sUrl").focus(); };
 $("cancelSite").onclick = () => { resetAddForm(); showView(null); };
-$("sUrl").oninput = () => { pendingKey = ""; updatePreview(); };
+$("sUrl").oninput = updatePreview;
 
 $("saveSite").onclick = () => {
   const c = checkUrl($("sUrl").value);
-  const allowedNow = !c.ok && c.formOk && pendingKey === c.key;
-  if (!c.ok && !allowedNow) { updatePreview(); $("sUrl").focus(); return; }
+  if (!c.ok) { updatePreview(); $("sUrl").focus(); return; }
 
   const problem = msg => { const p = previewBox("err"); p.textContent = msg; };
   if (state.sites.some(s => safeKey(s.url) === c.key)) { problem("This address is already in your list."); return; }
@@ -649,8 +640,7 @@ $("saveSite").onclick = () => {
   if (clash) { problem("The shortcut \"" + code + "\" is already used by " + clash.name + "."); return; }
 
   const name = cleanName($("sName").value) || c.host;
-  const cfg = allowedNow ? { ...state.cfg, exceptions: state.cfg.exceptions.concat(c.href) } : state.cfg;
-  const next = { cfg, sites: [{ id: makeId(), name, code, url: c.href }].concat(state.sites) };
+  const next = { cfg: state.cfg, sites: [{ id: makeId(), name, code, url: c.href }].concat(state.sites) };
   if (commit(next)) { resetAddForm(); showView(null); render(); }
 };
 
