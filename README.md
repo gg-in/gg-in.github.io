@@ -55,7 +55,38 @@ For 1B, also use a temporary redirect (302 or 307) to a fixed sign-in address, p
 - It does not cover “Sign in with…”, native apps or corporate single sign-on.
 - After a 1B redirect, check the address again, especially if the domain changes.
 
+## For developers and security auditors
+
+### Integrity check
+
+```bash
+curl -sL https://gg-in.github.io/ | sha256sum
+```
+
+Expected SHA-256 (`v1.0.0`):
+
+```
+95aac2554c676357880c178f17a1a783816326d6822f610622a267b0cd36bd61
+```
+
+This hash is printed in the same repository as the file, so it only protects you from accidental changes and partial compromises. To make the check meaningful, compare it with the hash published **outside the repository**: the GitHub release notes and the archived release on Zenodo, if you use it.
+
+### After editing `index.html`
+
+The CSP contains the hashes of the script and the style block. Any change inside them requires new hashes, otherwise the page stops working. To recompute them:
+
+```bash
+python3 - <<'EOF'
+import re, hashlib, base64
+html = open("index.html", encoding="utf-8").read()
+for tag in ("script", "style"):
+    body = re.search(rf"<{tag}>(.*?)</{tag}>", html, re.S).group(1)
+    print(tag, "'sha256-" + base64.b64encode(hashlib.sha256(body.encode()).digest()).decode() + "'")
+EOF
+```
+
+Paste the results into the `Content-Security-Policy` meta tag, then update the SHA-256 above.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
