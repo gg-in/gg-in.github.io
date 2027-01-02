@@ -1,5 +1,7 @@
 # gg-in (Genuine Gate): enter through `/login`
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25676723.svg)](https://doi.org/10.5281/zenodo.25676723)
+
 A proposal for websites and a small tool for users.
 
 **Open it:** https://gg-in.github.io/
@@ -87,6 +89,8 @@ EOF
 
 Paste the results into the `Content-Security-Policy` meta tag, then update the SHA-256 above.
 
-## License
+## Credits & License
 
-MIT. See [LICENSE](LICENSE).
+* **Author:** `GG-IN`
+* **EDA Team:** Gemini · Claude · Alex
+* **License:** Distributed under the [MIT License](LICENSE).
